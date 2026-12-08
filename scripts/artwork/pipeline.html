@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1200px; padding: 44px 48px 40px;
+    background: #F7F9FB;
+    font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    color: #1F3A5F;
+  }
+  .head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 30px; }
+  .head h1 { font-size: 30px; font-weight: 650; letter-spacing: .01em; }
+  .head .meta { font-size: 13px; color: #6B7A88; letter-spacing: .04em; }
+  .flow { display: flex; align-items: stretch; gap: 0; }
+  .step {
+    flex: 1; background: #FFFFFF; border: 1px solid #DCE3EA; border-radius: 10px;
+    padding: 18px 16px 16px; position: relative;
+  }
+  .step .idx { font-size: 11px; letter-spacing: .16em; color: #9AA7B4; margin-bottom: 8px; }
+  .step .name { font-size: 16px; font-weight: 650; margin-bottom: 8px; }
+  .step .desc { font-size: 12.5px; line-height: 1.55; color: #5B6B79; }
+  .step .tag { margin-top: 12px; display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; }
+  .arrow { width: 34px; display: flex; align-items: center; justify-content: center; color: #B9C6D2; font-size: 18px; }
+  .a .tag { background: #EAF1FA; color: #2C5C93; }
+  .b .tag { background: #F3EDE3; color: #8A6134; }
+  .c .tag { background: #E8F2EF; color: #2E8B7A; }
+  .d .tag { background: #EAF1FA; color: #2C5C93; }
+  .e .tag { background: #E8F2EF; color: #2E8B7A; }
+  .foot { margin-top: 26px; display: flex; gap: 28px; font-size: 12.5px; color: #5B6B79; }
+  .foot b { color: #1F3A5F; font-weight: 650; }
+  .dot { color: #C7D2DC; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>一条时间轴，编译成一份原生 PPTX</h1>
+    <div class="meta">MOTIONPPT · 动演</div>
+  </div>
+
+  <div class="flow">
+    <div class="step a">
+      <div class="idx">STEP 01</div>
+      <div class="name">时间轴 IR</div>
+      <div class="desc">场景、对象、效果、触发时刻写在同一个 JSON 里，几何与数值由模板算出。</div>
+      <div class="tag">JSON</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step b">
+      <div class="idx">STEP 02</div>
+      <div class="name">结构校验</div>
+      <div class="desc">未验证效果、目标缺失、同属性冲突、时长越界、坐标越界，先拦下再编译。</div>
+      <div class="tag">拒绝而不是降级</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step c">
+      <div class="idx">STEP 03</div>
+      <div class="name">写 DrawingML</div>
+      <div class="desc">每个对象一个原生形状，坐标换算成 EMU，负宽高折成 flipH / flipV。</div>
+      <div class="tag">无位图</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step d">
+      <div class="idx">STEP 04</div>
+      <div class="name">写 p:timing</div>
+      <div class="desc">绝对时刻换成 withEffect / afterEffect，grpId 与 bldLst 同步写入。</div>
+      <div class="tag">对象级动画</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step e">
+      <div class="idx">STEP 05</div>
+      <div class="name">回读审计</div>
+      <div class="desc">重新解包，核对形状数、效果数、目标对应、几何边界与自动播放时长。</div>
+      <div class="tag">PPTX</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span><b>0</b> 整页位图</span><span class="dot">·</span>
+    <span><b>0</b> 次 Office / COM 调用</span><span class="dot">·</span>
+    <span>形状与动画都留在 PowerPoint 里可编辑</span><span class="dot">·</span>
+    <span>播放效果仍需桌面版人工核验</span>
+  </div>
+</body>
+</html>

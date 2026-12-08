@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "MotionPPT",
+    "description": "Build natively editable PowerPoint vector animation from a unified timeline: object-level effects, a capability catalogue, structured patches, an OOXML compiler, structural audits, and verified desktop rendering.",
+    "detail": "docs/DETAIL.md"
+  }
+}

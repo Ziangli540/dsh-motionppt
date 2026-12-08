@@ -1,0 +1,4 @@
+- insert:
+    - id: motionppt
+      name: '@local/dsh-motionppt'
+      config: {}

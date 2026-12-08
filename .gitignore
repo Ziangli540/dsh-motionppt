@@ -1,0 +1,17 @@
+# 依赖与构建产物
+node_modules/
+build/
+*.pptx
+*.mp4
+
+# 临时与系统文件
+*.tmp
+*.tmp-*
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/

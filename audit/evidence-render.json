@@ -1,0 +1,60 @@
+{
+  "recorded_at": "2026-12-07",
+  "environment": {
+    "platform": "win32",
+    "node": "v24.21.0 (Electron 运行时，ELECTRON_RUN_AS_NODE=1)",
+    "powerpoint": "C:\\Program Files\\Microsoft Office\\root\\Office16\\POWERPNT.EXE",
+    "ffmpeg": null,
+    "ffprobe": null
+  },
+  "prototype": {
+    "project_id": "prototype-15s",
+    "scenes": 3,
+    "objects": 82,
+    "editable_objects": 82,
+    "ir_effects": 104,
+    "by_type": { "entrance.fade": 72, "motion.path": 16, "exit.fade": 16 },
+    "planned_duration_ms": 15000
+  },
+  "powerpoint_open": {
+    "repaired_prompt": false,
+    "slides": 3,
+    "shapes_slide1": 45,
+    "animation_pane_rows_total": 192,
+    "row_mapping": "每个可见性效果在动画窗格中表现为 set 行（0.001s）加动画行（0.18s），因此 104 条 IR 效果对应 192 行；路径效果为单行",
+    "sample_rows": [
+      "E1 dot-001 dur=0.001 可见性置位",
+      "E2 dot-001 dur=0.18 淡入"
+    ]
+  },
+  "video_fade_transition": {
+    "file": "prototype.mp4",
+    "bytes": 1013974,
+    "container_brand": "mp42",
+    "duration_s": 17.424,
+    "timescale": 30000,
+    "width": 1920,
+    "height": 1080,
+    "tracks": ["vide"]
+  },
+  "video_cut_transition": {
+    "file": "variant-cut.mp4",
+    "bytes": 476044,
+    "duration_s": 15.048,
+    "width": 1920,
+    "height": 1080,
+    "tracks": ["vide"]
+  },
+  "findings": [
+    "自建 PPTX 可被 PowerPoint 直接打开，无修复提示，形状与动画目标一致",
+    "fade 转场会在 advTm 之外额外计入约 0.8 秒/场景，三段 5 秒场景实测 17.424 秒；改为 cut 后为 15.048 秒，落在 ±0.5 秒目标内",
+    "IR 效果数不等于动画窗格行数，审计需分别统计",
+    "CreateVideoStatus 在轮询时返回 3，但输出文件已生成且容器完整；不能只凭状态码判断失败或成功"
+  ],
+  "not_verified": [
+    "逐帧视觉正确性（未做关键帧像素比对）",
+    "并发运动与旋转叠加的实际观感",
+    "任意贝塞尔曲线的端点误差",
+    "音画同步（本原型无音轨）"
+  ]
+}
